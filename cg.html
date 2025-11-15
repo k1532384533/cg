@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>晨宫健康医疗科技 - 专业医院陪诊服务</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1a73e8;
+            --secondary: #34a853;
+            --accent: #fbbc05;
+            --light: #f8f9fa;
+            --dark: #202124;
+            --gray: #5f6368;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* 导航栏样式 */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo img {
+            height: 40px;
+            margin-right: 10px;
+        }
+        
+        .logo-text h1 {
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+        
+        .logo-text p {
+            font-size: 0.8rem;
+            color: var(--gray);
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 25px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--dark);
+            cursor: pointer;
+        }
+        
+        /* 英雄区域样式 */
+        .hero {
+            background: linear-gradient(135deg, var(--primary), #0d47a1);
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+        
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--accent);
+            color: var(--dark);
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background-color: #e6a700;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* 服务介绍样式 */
+        .services {
+            padding: 80px 0;
+            background-color: white;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .section-title h2 {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        
+        .section-title p {
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .service-card {
+            background-color: var(--light);
+            border-radius: 10px;
+            padding: 30px;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .service-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+        
+        .service-card h3 {
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+        
+        /* 医院科室医生选择样式 */
+        .booking-section {
+            padding: 80px 0;
+            background-color: #f0f4f8;
+        }
+        
+        .booking-container {
+            background-color: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        }
+        
+        .selection-steps {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 40px;
+            position: relative;
+        }
+        
+        .selection-steps::before {
+            content: '';
+            position: absolute;
+            top: 25px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background-color: #e0e0e0;
+            z-index: 1;
+        }
+        
+        .step {
+            text-align: center;
+            position: relative;
+            z-index: 2;
+            flex: 1;
+        }
+        
+        .step-circle {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: #e0e0e0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 10px;
+            font-weight: bold;
+            color: var(--gray);
+            transition: all 0.3s;
+        }
+        
+        .step.active .step-circle {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .step h4 {
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+        
+        .step.active h4 {
+            color: var(--primary);
+        }
+        
+        .selection-content {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 30px;
+        }
+        
+        .hospital-list, .department-list, .doctor-list {
+            background-color: var(--light);
+            border-radius: 10px;
+            padding: 20px;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        
+        .hospital-item, .department-item, .doctor-item {
+            padding: 12px 15px;
+            border-bottom: 1px solid #e0e0e0;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        
+        .hospital-item:hover, .department-item:hover, .doctor-item:hover {
+            background-color: #e8f0fe;
+        }
+        
+        .hospital-item.active, .department-item.active, .doctor-item.active {
+            background-color: #e8f0fe;
+            border-left: 4px solid var(--primary);
+        }
+        
+        .doctor-details {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .doctor-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            display: flex;
+            gap: 20px;
+        }
+        
+        .doctor-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background-color: #e0e0e0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: var(--gray);
+        }
+        
+        .doctor-info {
+            flex: 1;
+        }
+        
+        .doctor-info h3 {
+            margin-bottom: 5px;
+            color: var(--dark);
+        }
+        
+        .doctor-specialty {
+            color: var(--primary);
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+        
+        .doctor-description {
+            color: var(--gray);
+            margin-bottom: 15px;
+        }
+        
+        .doctor-rating {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .stars {
+            color: var(--accent);
+            margin-right: 10px;
+        }
+        
+        .booking-btn {
+            background-color: var(--primary);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+        
+        .booking-btn:hover {
+            background-color: #0d47a1;
+        }
+        
+        /* 产品介绍样式 */
+        .products {
+            padding: 80px 0;
+            background-color: white;
+        }
+        
+        .product-card {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+            margin-bottom: 60px;
+        }
+        
+        .product-image {
+            flex: 1;
+            height: 300px;
+            background-color: #e0e0e0;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            color: var(--primary);
+        }
+        
+        .product-info {
+            flex: 1;
+        }
+        
+        .product-info h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+        
+        .product-features {
+            list-style: none;
+            margin: 20px 0;
+        }
+        
+        .product-features li {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .product-features li i {
+            color: var(--secondary);
+            margin-right: 10px;
+            margin-top: 5px;
+        }
+        
+        /* 企业文化样式 */
+        .culture {
+            padding: 80px 0;
+            background-color: #f0f4f8;
+        }
+        
+        .culture-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .culture-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .culture-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+        
+        /* 联系方式样式 */
+        .contact {
+            padding: 80px 0;
+            background-color: white;
+        }
+        
+        .contact-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+        
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+        
+        .contact-icon {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-top: 5px;
+        }
+        
+        /* 页脚样式 */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 60px 0 30px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: var(--accent);
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: #b0b0b0;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #444;
+            color: #b0b0b0;
+            font-size: 0.9rem;
+        }
+        
+        /* 模态框样式 */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background-color: white;
+            border-radius: 15px;
+            padding: 40px;
+            text-align: center;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .modal-icon {
+            font-size: 4rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+        
+        .modal h3 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+        
+        .modal p {
+            margin-bottom: 25px;
+            color: var(--gray);
+        }
+        
+        .phone-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin: 20px 0;
+            padding: 15px;
+            background-color: #f0f7ff;
+            border-radius: 10px;
+        }
+        
+        .close-modal {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .close-modal:hover {
+            background-color: #0d47a1;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 992px) {
+            .selection-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .product-card {
+                flex-direction: column;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                right: 0;
+                background-color: white;
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            }
+            
+            .nav-links.active {
+                display: flex;
+            }
+            
+            .nav-links li {
+                margin: 10px 0;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .hero h2 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .selection-steps {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .selection-steps::before {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <div class="logo-text">
+                        <h1>晨宫健康医疗科技</h1>
+                        <p>专业医院陪诊服务</p>
+                    </div>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="#home">首页</a></li>
+                    <li><a href="#services">服务项目</a></li>
+                    <li><a href="#booking">预约陪诊</a></li>
+                    <li><a href="#products">医疗产品</a></li>
+                    <li><a href="#culture">企业文化</a></li>
+                    <li><a href="#contact">联系我们</a></li>
+                </ul>
+                <button class="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 英雄区域 -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h2>专业医院陪诊，让就医更轻松</h2>
+            <p>晨宫健康医疗科技提供一站式医疗陪诊服务，从预约挂号到专家问诊，全程专业陪护，为高净值人群提供优质医疗服务。</p>
+            <a href="#booking" class="btn">立即预约</a>
+        </div>
+    </section>
+
+    <!-- 服务介绍 -->
+    <section class="services" id="services">
+        <div class="container">
+            <div class="section-title">
+                <h2>我们的服务</h2>
+                <p>提供全方位医疗健康服务，满足您的多样化需求</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <h3>预约陪诊服务</h3>
+                    <p>专业陪护人员全程陪伴，提供预约挂号、就诊引导、取药等一站式服务，减少患者就医时间。</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-user-md"></i>
+                    </div>
+                    <h3>专家问诊</h3>
+                    <p>连接全国优质医疗资源，提供专家门诊预约、远程会诊等高端医疗服务。</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-globe"></i>
+                    </div>
+                    <h3>国际门诊</h3>
+                    <p>对接国际医疗资源，提供多语种医疗翻译服务，满足国际患者的医疗需求。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 医院科室医生选择 -->
+    <section class="booking-section" id="booking">
+        <div class="container">
+            <div class="section-title">
+                <h2>预约陪诊服务</h2>
+                <p>选择医院、科室和医生，专业陪诊人员将全程陪同</p>
+            </div>
+            <div class="booking-container">
+                <div class="selection-steps">
+                    <div class="step active">
+                        <div class="step-circle">1</div>
+                        <h4>选择医院</h4>
+                    </div>
+                    <div class="step">
+                        <div class="step-circle">2</div>
+                        <h4>选择科室</h4>
+                    </div>
+                    <div class="step">
+                        <div class="step-circle">3</div>
+                        <h4>选择医生</h4>
+                    </div>
+                </div>
+                <div class="selection-content">
+                    <div class="hospital-list">
+                        <div class="hospital-item active">上海市第一人民医院</div>
+                        <div class="hospital-item">华山医院</div>
+                        <div class="hospital-item">瑞金医院</div>
+                        <div class="hospital-item">中山医院</div>
+                        <div class="hospital-item">仁济医院</div>
+                        <div class="hospital-item">上海市第六人民医院</div>
+                    </div>
+                    <div class="doctor-details">
+                        <div class="doctor-card">
+                            <div class="doctor-avatar">
+                                <i class="fas fa-user-md"></i>
+                            </div>
+                            <div class="doctor-info">
+                                <h3>张明医生</h3>
+                                <div class="doctor-specialty">心血管内科 主任医师</div>
+                                <div class="doctor-description">擅长高血压、冠心病、心力衰竭等心血管疾病的诊断与治疗，拥有20年临床经验。</div>
+                                <div class="doctor-rating">
+                                    <div class="stars">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star-half-alt"></i>
+                                    </div>
+                                    <span>4.7 (128评价)</span>
+                                </div>
+                                <button class="booking-btn" data-doctor="张明医生">立即预约</button>
+                            </div>
+                        </div>
+                        <div class="doctor-card">
+                            <div class="doctor-avatar">
+                                <i class="fas fa-user-md"></i>
+                            </div>
+                            <div class="doctor-info">
+                                <h3>李华医生</h3>
+                                <div class="doctor-specialty">神经内科 副主任医师</div>
+                                <div class="doctor-description">专注于脑血管疾病、帕金森病、癫痫等神经系统疾病的诊疗，发表多篇学术论文。</div>
+                                <div class="doctor-rating">
+                                    <div class="stars">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="far fa-star"></i>
+                                    </div>
+                                    <span>4.5 (96评价)</span>
+                                </div>
+                                <button class="booking-btn" data-doctor="李华医生">立即预约</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 产品介绍 -->
+    <section class="products" id="products">
+        <div class="container">
+            <div class="section-title">
+                <h2>医疗产品</h2>
+                <p>自主研发的优质医疗产品，为您的健康保驾护航</p>
+            </div>
+            <div class="product-card">
+                <div class="product-image">
+                    <i class="fas fa-shield-virus"></i>
+                </div>
+                <div class="product-info">
+                    <h3>佳卫苗长效抗菌材料</h3>
+                    <p>经全国300余家医疗机构超10万例临床试验验证，整体不良反应发生率仅1.6%，无酒精、无防腐剂的温和配方。</p>
+                    <ul class="product-features">
+                        <li><i class="fas fa-check"></i> 便捷小巧可随身携带</li>
+                        <li><i class="fas fa-check"></i> 可预防治疗HPV和艾滋病的感染</li>
+                        <li><i class="fas fa-check"></i> 产品有稳定的取货渠道，且不会损伤身体健康</li>
+                        <li><i class="fas fa-check"></i> 药监局唯一批准的具有杀灭HPV病毒功效的产品</li>
+                        <li><i class="fas fa-check"></i> 通过美国FDA、欧盟CE、中国NMPA三重认证</li>
+                    </ul>
+                    <a href="#" class="btn">了解更多</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 企业文化 -->
+    <section class="culture" id="culture">
+        <div class="container">
+            <div class="section-title">
+                <h2>企业文化</h2>
+                <p>以创新为核，以患者为中心，打造专业医疗服务平台</p>
+            </div>
+            <div class="culture-grid">
+                <div class="culture-card">
+                    <div class="culture-icon">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    <h3>企业精神</h3>
+                    <p>敢闯敢试，破界前行；敏于洞察，迭代升级；开放包容，跨界融合。</p>
+                </div>
+                <div class="culture-card">
+                    <div class="culture-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3>公司宗旨</h3>
+                    <p>为病人提供优质服务，减少患者等待时间使其快速就医。</p>
+                </div>
+                <div class="culture-card">
+                    <div class="culture-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>团队作风</h3>
+                    <p>精准匹配需求、场景化落地、闭环化成长，兼顾组织目标与个人发展。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 联系方式 -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2>联系我们</h2>
+                <p>有任何问题或需求，请随时与我们联系</p>
+            </div>
+            <div class="contact-container">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div>
+                            <h3>公司地址</h3>
+                            <p>上海市浦东新区张江高科技园区</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone-alt"></i>
+                        </div>
+                        <div>
+                            <h3>联系电话</h3>
+                            <p>13101871777</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div>
+                            <h3>电子邮箱</h3>
+                            <p>service@chengonghealth.com</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div>
+                            <h3>服务时间</h3>
+                            <p>周一至周日 8:00-20:00</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <form>
+                        <input type="text" placeholder="您的姓名" required>
+                        <input type="tel" placeholder="联系电话" required>
+                        <input type="email" placeholder="电子邮箱">
+                        <textarea placeholder="您的需求或问题" rows="5"></textarea>
+                        <button type="submit" class="btn">提交咨询</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>晨宫健康医疗科技</h3>
+                    <p>专注于智能健康设备研发、生产与定制化服务的创新型企业，提供预约陪诊服务、专家问诊以及国际门诊等服务。</p>
+                </div>
+                <div class="footer-column">
+                    <h3>快速链接</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">首页</a></li>
+                        <li><a href="#services">服务项目</a></li>
+                        <li><a href="#booking">预约陪诊</a></li>
+                        <li><a href="#products">医疗产品</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>服务项目</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">预约陪诊服务</a></li>
+                        <li><a href="#">专家问诊</a></li>
+                        <li><a href="#">国际门诊</a></li>
+                        <li><a href="#">佳卫苗产品</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>关注我们</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fab fa-weixin"></i> 微信公众号</a></li>
+                        <li><a href="#"><i class="fab fa-weibo"></i> 新浪微博</a></li>
+                        <li><a href="#"><i class="fab fa-tiktok"></i> 抖音</a></li>
+                        <li><a href="#"><i class="fab fa-xiaohongshu"></i> 小红书</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 上海晨宫健康医疗科技有限公司 版权所有</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 预约模态框 -->
+    <div class="modal" id="bookingModal">
+        <div class="modal-content">
+            <div class="modal-icon">
+                <i class="fas fa-phone-alt"></i>
+            </div>
+            <h3>立即预约</h3>
+            <p>您已选择 <span id="selectedDoctor">张明医生</span>，请拨打以下电话完成预约：</p>
+            <div class="phone-number">13101871777</div>
+            <p>我们的客服人员将为您安排专业的陪诊服务</p>
+            <button class="close-modal">关闭</button>
+        </div>
+    </div>
+
+    <script>
+        // 移动端菜单切换
+        document.querySelector('.mobile-menu-btn').addEventListener('click', function() {
+            document.querySelector('.nav-links').classList.toggle('active');
+        });
+
+        // 预约按钮点击事件
+        document.querySelectorAll('.booking-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                const doctorName = this.getAttribute('data-doctor');
+                document.getElementById('selectedDoctor').textContent = doctorName;
+                document.getElementById('bookingModal').style.display = 'flex';
+            });
+        });
+
+        // 关闭模态框
+        document.querySelector('.close-modal').addEventListener('click', function() {
+            document.getElementById('bookingModal').style.display = 'none';
+        });
+
+        // 点击模态框外部关闭
+        window.addEventListener('click', function(event) {
+            const modal = document.getElementById('bookingModal');
+            if (event.target === modal) {
+                modal.style.display = 'none';
+            }
+        });
+
+        // 医院选择交互
+        document.querySelectorAll('.hospital-item').forEach(item => {
+            item.addEventListener('click', function() {
+                document.querySelectorAll('.hospital-item').forEach(i => i.classList.remove('active'));
+                this.classList.add('active');
+                
+                // 更新步骤状态
+                document.querySelectorAll('.step').forEach(step => step.classList.remove('active'));
+                document.querySelectorAll('.step')[1].classList.add('active');
+            });
+        });
+
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // 移动端关闭菜单
+                    document.querySelector('.nav-links').classList.remove('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
